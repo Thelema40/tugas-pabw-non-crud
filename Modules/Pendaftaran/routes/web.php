@@ -2,6 +2,15 @@
 
 use Illuminate\Support\Facades\Route;
 use Modules\Pendaftaran\Http\Controllers\PendaftaranController;
+use App\Http\Controllers\BiodataController;
+
+Route::get('/biodata', [BiodataController::class, 'index'])->name('biodata.index');
+Route::get('/biodata/create', [BiodataController::class, 'create'])->name('biodata.create');
+Route::post('/biodata', [BiodataController::class, 'store'])->name('biodata.store');
+Route::get('/biodata/{id}/edit', [BiodataController::class, 'edit'])->name('biodata.edit');
+Route::put('/biodata/{id}', [BiodataController::class, 'update'])->name('biodata.update');
+Route::delete('/biodata/{id}', [BiodataController::class, 'destroy'])->name('biodata.destroy');
+
 
 Route::group([], function () {
     Route::get('pendaftaran', [PendaftaranController::class, 'index'])
